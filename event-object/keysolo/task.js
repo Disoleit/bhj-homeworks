@@ -25,7 +25,17 @@ class Game {
       При неправильном вводе символа - this.fail();
       DOM-элемент текущего символа находится в свойстве this.currentSymbol.
      */
-  }
+
+    document.addEventListener('keydown', (event) => {
+      const pressedKey = event.key.toLowerCase();
+      const currentChar = this.currentSymbol.textContent.toLowerCase();
+      if (pressedKey === currentChar) {
+        this.success();
+      } else {
+        this.fail();
+      }
+    });
+  };
 
   success() {
     if(this.currentSymbol.classList.contains("symbol_current")) this.currentSymbol.classList.remove("symbol_current");
